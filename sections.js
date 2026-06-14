@@ -1,5 +1,3 @@
-/* Compiled from sections.jsx — do not edit directly; edit the .jsx source and recompile. */
-(function(){
 /* global React */
 const {
   useState,
@@ -10,43 +8,42 @@ const {
 
 /* ----------------------------- Project data ----------------------------- */
 const PROJECT = {
-  totalFeet: 2000,
-  costPerFoot: 2706,
-  // LKR per linear foot
-  totalBudget: 5412000,
-  // LKR (2,000 ft × 2,706)
-  fullLengthFt: 1900,
+  totalMeters: 610,
+  costPerMeter: 8872,
+  // LKR per linear meter
+  totalBudget: 5411920,
+  // LKR (610 m × 8,872)
   fullLengthKm: 1.9,
-  width: 8,
-  // ft
-  thickness: 4,
-  // in
+  width: 2.4,
+  // m
+  thickness: 100,
+  // mm
   mapUrl: "https://maps.app.goo.gl/ZbSeubxqA7pg2tbQ6"
 };
 const COST_LINES = [{
   mat: "Cement",
   sub: "50kg standard bags · 1:3:5 mix",
-  qty: "0.440 bags",
+  qty: "1.442 bags",
   rate: "2,050.00",
-  total: "902.00"
+  total: "2,957.00"
 }, {
   mat: "River Sand",
   sub: "Fine aggregate",
-  qty: "0.016 cubes",
+  qty: "0.052 cubes",
   rate: "26,000.00",
-  total: "416.00"
+  total: "1,364.00"
 }, {
   mat: "Coarse Aggregate",
   sub: "Crushed metal",
-  qty: "0.028 cubes",
+  qty: "0.092 cubes",
   rate: "21,000.00",
-  total: "588.00"
+  total: "1,929.00"
 }, {
   mat: "Direct On-site Labour",
   sub: "Fixed allocation",
   qty: "—",
   rate: "—",
-  total: "800.00"
+  total: "2,622.00"
 }];
 
 /* ----------------------------- Formatting ------------------------------- */
@@ -143,7 +140,7 @@ function Nav() {
   }, "Budget"), /*#__PURE__*/React.createElement("a", {
     className: "btn btn--saffron nav__cta",
     href: "#road"
-  }, "Pledge a Foot"))));
+  }, "Pledge a Meter"))));
 }
 
 /* ----------------------------- HERO ------------------------------------- */
@@ -163,12 +160,12 @@ function Hero({
     className: "h-em"
   }, "forest monastery"), "."), /*#__PURE__*/React.createElement("p", {
     className: "hero__lede"
-  }, "A quiet gravel track winds 1.9\xA0km through the forest to Rideekanda Monastery. Help us lay ", /*#__PURE__*/React.createElement("strong", null, "2,000\xA0feet"), " of concrete \u2014 one linear foot at a time \u2014 so that meditation practitioners may walk and travel in peace."), /*#__PURE__*/React.createElement("div", {
+  }, "A quiet gravel track winds 1.9\xA0km through the forest to Rideekanda Monastery. Help us lay ", /*#__PURE__*/React.createElement("strong", null, "610\xA0meters"), " of concrete \u2014 one linear meter at a time \u2014 so that meditation practitioners may walk and travel in peace."), /*#__PURE__*/React.createElement("div", {
     className: "hero__cta"
   }, /*#__PURE__*/React.createElement("a", {
     className: "btn btn--saffron",
     href: "#road"
-  }, "Pledge a linear foot ", /*#__PURE__*/React.createElement(Ico, {
+  }, "Pledge a linear meter ", /*#__PURE__*/React.createElement(Ico, {
     d: ICONS.arrow,
     className: "btn__ico",
     style: {
@@ -194,21 +191,21 @@ function Hero({
     className: "hero__stat"
   }, /*#__PURE__*/React.createElement("div", {
     className: "num"
-  }, "2,000", /*#__PURE__*/React.createElement("small", {
+  }, "610", /*#__PURE__*/React.createElement("small", {
     style: {
       fontSize: 18
     }
-  }, "ft")), /*#__PURE__*/React.createElement("div", {
+  }, "m")), /*#__PURE__*/React.createElement("div", {
     className: "lbl"
   }, "Concrete to be laid")), /*#__PURE__*/React.createElement("div", {
     className: "hero__stat"
   }, /*#__PURE__*/React.createElement("div", {
     className: "num"
-  }, stats.pavedFeet, /*#__PURE__*/React.createElement("small", {
+  }, stats.pavedMeters, /*#__PURE__*/React.createElement("small", {
     style: {
       fontSize: 18
     }
-  }, "ft")), /*#__PURE__*/React.createElement("div", {
+  }, "m")), /*#__PURE__*/React.createElement("div", {
     className: "lbl"
   }, "Pledged so far")), /*#__PURE__*/React.createElement("div", {
     className: "hero__stat"
@@ -261,7 +258,7 @@ function About() {
     className: "fact__k"
   }, "Critical Phase"), /*#__PURE__*/React.createElement("div", {
     className: "fact__v"
-  }, /*#__PURE__*/React.createElement("strong", null, "2,000 ft"), " \xA0of concrete road repair \u2014 the steepest, most damaged stretch")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, "610 m"), " \xA0of concrete road repair \u2014 the steepest, most damaged stretch")), /*#__PURE__*/React.createElement("div", {
     className: "fact"
   }, /*#__PURE__*/React.createElement("div", {
     className: "fact__k"
@@ -291,15 +288,15 @@ function About() {
     className: "callout"
   }, /*#__PURE__*/React.createElement("p", {
     className: "kicker"
-  }, "The Critical 2,000 Feet"), /*#__PURE__*/React.createElement("h3", null, "One foot of road, ", /*#__PURE__*/React.createElement("span", {
+  }, "The Critical 610 Meters"), /*#__PURE__*/React.createElement("h3", null, "One meter of road, ", /*#__PURE__*/React.createElement("span", {
     style: {
       fontStyle: "italic"
     }
-  }, "one act of generosity.")), /*#__PURE__*/React.createElement("p", null, "Each linear foot of finished concrete costs ", /*#__PURE__*/React.createElement("strong", {
+  }, "one act of generosity.")), /*#__PURE__*/React.createElement("p", null, "Each linear meter of finished concrete costs ", /*#__PURE__*/React.createElement("strong", {
     style: {
       color: '#F4F0E5'
     }
-  }, "LKR\xA02,706"), ". Choose how many feet you wish to pave \u2014 your name marks that stretch of the road forever.")))));
+  }, "LKR\xA08,872"), ". Choose how many meters you wish to pave \u2014 your name marks that stretch of the road forever.")))));
 }
 
 /* ----------------------------- TECH SPECS ------------------------------- */
@@ -335,16 +332,16 @@ function Tech() {
     className: "spec__ico"
   }), /*#__PURE__*/React.createElement("div", {
     className: "spec__v"
-  }, "2,000", /*#__PURE__*/React.createElement("small", null, " ft")), /*#__PURE__*/React.createElement("div", {
+  }, "610", /*#__PURE__*/React.createElement("small", null, " m")), /*#__PURE__*/React.createElement("div", {
     className: "spec__k"
-  }, "Project scope \u2014 linear feet of concrete")), /*#__PURE__*/React.createElement("div", {
+  }, "Project scope \u2014 linear meters of concrete")), /*#__PURE__*/React.createElement("div", {
     className: "spec"
   }, /*#__PURE__*/React.createElement(Ico, {
     d: ICONS.width,
     className: "spec__ico"
   }), /*#__PURE__*/React.createElement("div", {
     className: "spec__v"
-  }, "8", /*#__PURE__*/React.createElement("small", null, " ft"), " \xD7 4", /*#__PURE__*/React.createElement("small", null, " in")), /*#__PURE__*/React.createElement("div", {
+  }, "2.4", /*#__PURE__*/React.createElement("small", null, " m"), " \xD7 100", /*#__PURE__*/React.createElement("small", null, " mm")), /*#__PURE__*/React.createElement("div", {
     className: "spec__k"
   }, "Cross-section \u2014 width \xD7 slab thickness")), /*#__PURE__*/React.createElement("div", {
     className: "spec"
@@ -364,53 +361,53 @@ function Tech() {
     className: "spec__v"
   }, "880", /*#__PURE__*/React.createElement("small", null, " bags")), /*#__PURE__*/React.createElement("div", {
     className: "spec__k"
-  }, "Cement allocation across the full 2,000 ft"))), /*#__PURE__*/React.createElement("div", {
+  }, "Cement allocation across the full 610 m"))), /*#__PURE__*/React.createElement("div", {
     className: "costtable"
   }, /*#__PURE__*/React.createElement("div", {
     className: "costtable__head"
   }, /*#__PURE__*/React.createElement("div", null, "Material / Element"), /*#__PURE__*/React.createElement("div", {
     className: "num"
-  }, "Qty per ft"), /*#__PURE__*/React.createElement("div", {
+  }, "Qty per m"), /*#__PURE__*/React.createElement("div", {
     className: "num"
   }, "Unit rate"), /*#__PURE__*/React.createElement("div", {
     className: "num"
-  }, "Cost / ft")), COST_LINES.map((r, i) => /*#__PURE__*/React.createElement("div", {
+  }, "Cost / m")), COST_LINES.map((r, i) => /*#__PURE__*/React.createElement("div", {
     className: "costrow",
     key: i
   }, /*#__PURE__*/React.createElement("div", {
     className: "mat"
   }, r.mat, /*#__PURE__*/React.createElement("span", null, r.sub)), /*#__PURE__*/React.createElement("div", {
     className: "num",
-    "data-l": "Qty/ft"
+    "data-l": "Qty/m"
   }, r.qty), /*#__PURE__*/React.createElement("div", {
     className: "num",
     "data-l": "Rate"
   }, r.rate), /*#__PURE__*/React.createElement("div", {
     className: "num",
-    "data-l": "Cost/ft"
+    "data-l": "Cost/m"
   }, r.total))), /*#__PURE__*/React.createElement("div", {
     className: "costrow costrow--total"
   }, /*#__PURE__*/React.createElement("div", {
     className: "mat"
-  }, "Total per linear foot"), /*#__PURE__*/React.createElement("div", {
+  }, "Total per linear meter"), /*#__PURE__*/React.createElement("div", {
     className: "num"
   }), /*#__PURE__*/React.createElement("div", {
     className: "num"
   }), /*#__PURE__*/React.createElement("div", {
     className: "num",
     "data-l": "Total"
-  }, "2,706.00"))), /*#__PURE__*/React.createElement("p", {
+  }, "8,872.00"))), /*#__PURE__*/React.createElement("p", {
     style: {
       textAlign: "center",
       fontSize: 13.5,
       color: "var(--ink-faint)",
       marginTop: 18
     }
-  }, "Master project budget for the full 2,000 ft scope: ", /*#__PURE__*/React.createElement("strong", {
+  }, "Master project budget for the full 610 m scope: ", /*#__PURE__*/React.createElement("strong", {
     style: {
       color: "var(--forest)"
     }
-  }, "LKR 5,412,000"), " \xB7 includes a standard engineering contingency buffer for the uneven terrain.")));
+  }, "LKR 5,411,920"), " \xB7 includes a standard engineering contingency buffer for the uneven terrain.")));
 }
 Object.assign(window, {
   React,
@@ -430,4 +427,3 @@ Object.assign(window, {
   About,
   Tech
 });
-})();

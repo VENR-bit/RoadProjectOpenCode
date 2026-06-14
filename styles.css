@@ -346,14 +346,14 @@ h2.title {
 .rptr--down .rlabel { top: calc(var(--h) + 6px); }
 .rlabel { left: -4px; }                 /* left-anchored: text extends right */
 .rlabel--ra { left: auto; right: -4px; } /* right-anchored: text extends left (near right edge) */
-.rlabel__ft { font-weight: 800; color: var(--forest); }
+.rlabel__m { font-weight: 800; color: var(--forest); }
 .rlabel--pledged { color: var(--saffron-deep); }
-.rlabel--pledged .rlabel__ft { color: var(--saffron-deep); }
+.rlabel--pledged .rlabel__m { color: var(--saffron-deep); }
 /* active (touch / drag): prominent — bold + bigger + full opacity */
 .rptr.is-active .rptr__line { background: var(--saffron); width: 2px; left: -1px; }
 .rptr.is-active .rptr__dot { background: var(--saffron); transform: scale(1.45); }
 .rptr.is-active .rlabel { font-size: 16.5px; font-weight: 800; color: var(--saffron-deep); }
-.rptr.is-active .rlabel__ft { color: var(--saffron-deep); }
+.rptr.is-active .rlabel__m { color: var(--saffron-deep); }
 
 /* ruler */
 .ruler { display:flex; justify-content: space-between; margin-top: 16px; padding: 0 2px; }
@@ -422,8 +422,8 @@ textarea.input { resize: vertical; min-height: 64px; }
   border: 1px solid rgba(236,231,215,.1);
   border-radius: 11px; padding: 12px 14px;
 }
-.donorcard__ft { font-family: var(--display); font-size: 22px; color: var(--saffron); line-height: 1; flex:none; width: 54px; }
-.donorcard__ft small { display:block; font-size: 10px; letter-spacing:.1em; text-transform:uppercase; color: rgba(236,231,215,.5); font-family: var(--body); }
+.donorcard__m { font-family: var(--display); font-size: 22px; color: var(--saffron); line-height: 1; flex:none; width: 54px; }
+.donorcard__m small { display:block; font-size: 10px; letter-spacing:.1em; text-transform:uppercase; color: rgba(236,231,215,.5); font-family: var(--body); }
 .donorcard__nm { font-size: 14.5px; color: #ECE7D7; line-height: 1.25; }
 .donorcard__nm .msg { font-size: 12px; color: rgba(236,231,215,.55); font-style: italic; }
 .donorcard__badge { margin-left:auto; flex:none; font-size: 10px; letter-spacing:.08em; text-transform:uppercase; padding: 4px 8px; border-radius: 100px; font-weight:600; }
@@ -654,8 +654,8 @@ textarea.input { resize: vertical; min-height: 64px; }
 @keyframes vlabIn { from { opacity:0; } to { opacity:.42; } }
 .vlabel__tick { position: absolute; right: -24px; width: 24px; height: 1.5px; background: var(--gravel); transition: background .16s; }
 .vlabel__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(236,231,215,.7); flex: none; transition: background .16s, transform .16s; }
-.vlabel__ft { font-family: var(--display); color: var(--saffron-soft); flex:none; }
-.vlabel--pledged .vlabel__ft { color: var(--saffron); }
+.vlabel__m { font-family: var(--display); color: var(--saffron-soft); flex:none; }
+.vlabel--pledged .vlabel__m { color: var(--saffron); }
 .vlabel.is-active {
   opacity: 1; z-index: 20; color: #FBF7EC;
   font-weight: 700; font-size: 13.5px;

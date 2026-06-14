@@ -3,21 +3,20 @@ const { useState, useEffect, useRef, useMemo } = React;
 
 /* ----------------------------- Project data ----------------------------- */
 const PROJECT = {
-  totalFeet: 2000,
-  costPerFoot: 2706,            // LKR per linear foot
-  totalBudget: 5412000,        // LKR (2,000 ft × 2,706)
-  fullLengthFt: 1900,
+  totalMeters: 610,
+  costPerMeter: 8872,           // LKR per linear meter
+  totalBudget: 5411920,        // LKR (610 m × 8,872)
   fullLengthKm: 1.9,
-  width: 8,                    // ft
-  thickness: 4,                // in
+  width: 2.4,                  // m
+  thickness: 100,              // mm
   mapUrl: "https://maps.app.goo.gl/ZbSeubxqA7pg2tbQ6",
 };
 
 const COST_LINES = [
-  { mat: "Cement", sub: "50kg standard bags · 1:3:5 mix", qty: "0.440 bags", rate: "2,050.00", total: "902.00" },
-  { mat: "River Sand", sub: "Fine aggregate", qty: "0.016 cubes", rate: "26,000.00", total: "416.00" },
-  { mat: "Coarse Aggregate", sub: "Crushed metal", qty: "0.028 cubes", rate: "21,000.00", total: "588.00" },
-  { mat: "Direct On-site Labour", sub: "Fixed allocation", qty: "—", rate: "—", total: "800.00" },
+  { mat: "Cement", sub: "50kg standard bags · 1:3:5 mix", qty: "1.442 bags", rate: "2,050.00", total: "2,957.00" },
+  { mat: "River Sand", sub: "Fine aggregate", qty: "0.052 cubes", rate: "26,000.00", total: "1,364.00" },
+  { mat: "Coarse Aggregate", sub: "Crushed metal", qty: "0.092 cubes", rate: "21,000.00", total: "1,929.00" },
+  { mat: "Direct On-site Labour", sub: "Fixed allocation", qty: "—", rate: "—", total: "2,622.00" },
 ];
 
 /* ----------------------------- Formatting ------------------------------- */
@@ -67,7 +66,7 @@ function Nav() {
           <a href="#specs">Engineering</a>
           <a href="#road">Pave the Road</a>
           <a href="#budget">Budget</a>
-          <a className="btn btn--saffron nav__cta" href="#road">Pledge a Foot</a>
+          <a className="btn btn--saffron nav__cta" href="#road">Pledge a Meter</a>
         </nav>
       </div>
     </header>
@@ -84,17 +83,17 @@ function Hero({ stats }) {
         <h1>Paving the road to the <span className="h-em">forest monastery</span>.</h1>
         <p className="hero__lede">
           A quiet gravel track winds 1.9&nbsp;km through the forest to Rideekanda Monastery.
-          Help us lay <strong>2,000&nbsp;feet</strong> of concrete — one linear foot at a time —
+          Help us lay <strong>610&nbsp;meters</strong> of concrete — one linear meter at a time —
           so that meditation practitioners may walk and travel in peace.
         </p>
         <div className="hero__cta">
-          <a className="btn btn--saffron" href="#road">Pledge a linear foot <Ico d={ICONS.arrow} className="btn__ico" style={{width:18,height:18}}/></a>
+          <a className="btn btn--saffron" href="#road">Pledge a linear meter <Ico d={ICONS.arrow} className="btn__ico" style={{width:18,height:18}}/></a>
           <a className="btn btn--ghost" href="#about">Learn about the project</a>
         </div>
         <div className="hero__stats">
           <div className="hero__stat"><div className="num">1.9<small style={{fontSize:18}}>km</small></div><div className="lbl">Full road length</div></div>
-          <div className="hero__stat"><div className="num">2,000<small style={{fontSize:18}}>ft</small></div><div className="lbl">Concrete to be laid</div></div>
-          <div className="hero__stat"><div className="num">{stats.pavedFeet}<small style={{fontSize:18}}>ft</small></div><div className="lbl">Pledged so far</div></div>
+          <div className="hero__stat"><div className="num">610<small style={{fontSize:18}}>m</small></div><div className="lbl">Concrete to be laid</div></div>
+          <div className="hero__stat"><div className="num">{stats.pavedMeters}<small style={{fontSize:18}}>m</small></div><div className="lbl">Pledged so far</div></div>
           <div className="hero__stat"><div className="num">{stats.pct}<small style={{fontSize:18}}>%</small></div><div className="lbl">Of the way there</div></div>
         </div>
       </div>
@@ -118,7 +117,7 @@ function About() {
           <div className="factsheet">
             <div className="fact"><div className="fact__k">Purpose</div><div className="fact__v">Reliable road access to the monastery for meditation practitioners and supply vehicles.</div></div>
             <div className="fact"><div className="fact__k">Full Length</div><div className="fact__v"><strong>1.9 km</strong> &nbsp;of forest track</div></div>
-            <div className="fact"><div className="fact__k">Critical Phase</div><div className="fact__v"><strong>2,000 ft</strong> &nbsp;of concrete road repair — the steepest, most damaged stretch</div></div>
+            <div className="fact"><div className="fact__k">Critical Phase</div><div className="fact__v"><strong>610 m</strong> &nbsp;of concrete road repair — the steepest, most damaged stretch</div></div>
             <div className="fact"><div className="fact__k">Condition</div><div className="fact__v">Unpaved gravel, severe unevenness and off-road ruts — highly difficult for standard vehicles.</div></div>
             <div className="fact"><div className="fact__k">Location</div><div className="fact__v"><a href={PROJECT.mapUrl} target="_blank" rel="noopener">View the site on Google Maps ↗</a></div></div>
           </div>
@@ -133,10 +132,10 @@ function About() {
           <p>This concrete road — built to a verified 1:3:5 structural mix — will last for decades, carrying
             generations of practitioners quietly into the forest.</p>
           <div className="callout">
-            <p className="kicker">The Critical 2,000 Feet</p>
-            <h3>One foot of road, <span style={{fontStyle:"italic"}}>one act of generosity.</span></h3>
-            <p>Each linear foot of finished concrete costs <strong style={{color:'#F4F0E5'}}>LKR&nbsp;2,706</strong>.
-              Choose how many feet you wish to pave — your name marks that stretch of the road forever.</p>
+            <p className="kicker">The Critical 610 Meters</p>
+            <h3>One meter of road, <span style={{fontStyle:"italic"}}>one act of generosity.</span></h3>
+            <p>Each linear meter of finished concrete costs <strong style={{color:'#F4F0E5'}}>LKR&nbsp;8,872</strong>.
+              Choose how many meters you wish to pave — your name marks that stretch of the road forever.</p>
           </div>
         </aside>
       </div>
@@ -157,36 +156,36 @@ function Tech() {
         </div>
 
         <div className="spec-cards" style={{marginTop:48}}>
-          <div className="spec"><Ico d={ICONS.ruler} className="spec__ico"/><div className="spec__v">2,000<small> ft</small></div><div className="spec__k">Project scope — linear feet of concrete</div></div>
-          <div className="spec"><Ico d={ICONS.width} className="spec__ico"/><div className="spec__v">8<small> ft</small> × 4<small> in</small></div><div className="spec__k">Cross-section — width × slab thickness</div></div>
+          <div className="spec"><Ico d={ICONS.ruler} className="spec__ico"/><div className="spec__v">610<small> m</small></div><div className="spec__k">Project scope — linear meters of concrete</div></div>
+          <div className="spec"><Ico d={ICONS.width} className="spec__ico"/><div className="spec__v">2.4<small> m</small> × 100<small> mm</small></div><div className="spec__k">Cross-section — width × slab thickness</div></div>
           <div className="spec"><Ico d={ICONS.mix} className="spec__ico"/><div className="spec__v">1 : 3 : 5</div><div className="spec__k">Cement : sand : metal volumetric ratio</div></div>
-          <div className="spec"><Ico d={ICONS.layers} className="spec__ico"/><div className="spec__v">880<small> bags</small></div><div className="spec__k">Cement allocation across the full 2,000 ft</div></div>
+          <div className="spec"><Ico d={ICONS.layers} className="spec__ico"/><div className="spec__v">880<small> bags</small></div><div className="spec__k">Cement allocation across the full 610 m</div></div>
         </div>
 
         <div className="costtable">
           <div className="costtable__head">
             <div>Material / Element</div>
-            <div className="num">Qty per ft</div>
+            <div className="num">Qty per m</div>
             <div className="num">Unit rate</div>
-            <div className="num">Cost / ft</div>
+            <div className="num">Cost / m</div>
           </div>
           {COST_LINES.map((r,i)=>(
             <div className="costrow" key={i}>
               <div className="mat">{r.mat}<span>{r.sub}</span></div>
-              <div className="num" data-l="Qty/ft">{r.qty}</div>
+              <div className="num" data-l="Qty/m">{r.qty}</div>
               <div className="num" data-l="Rate">{r.rate}</div>
-              <div className="num" data-l="Cost/ft">{r.total}</div>
+              <div className="num" data-l="Cost/m">{r.total}</div>
             </div>
           ))}
           <div className="costrow costrow--total">
-            <div className="mat">Total per linear foot</div>
+            <div className="mat">Total per linear meter</div>
             <div className="num"></div>
             <div className="num"></div>
-            <div className="num" data-l="Total">2,706.00</div>
+            <div className="num" data-l="Total">8,872.00</div>
           </div>
         </div>
         <p style={{textAlign:"center", fontSize:13.5, color:"var(--ink-faint)", marginTop:18}}>
-          Master project budget for the full 2,000 ft scope: <strong style={{color:"var(--forest)"}}>LKR 5,412,000</strong> ·
+          Master project budget for the full 610 m scope: <strong style={{color:"var(--forest)"}}>LKR 5,411,920</strong> ·
           includes a standard engineering contingency buffer for the uneven terrain.
         </p>
       </div>

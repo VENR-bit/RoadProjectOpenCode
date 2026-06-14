@@ -1,5 +1,3 @@
-/* Compiled from app.jsx — do not edit directly; edit the .jsx source and recompile. */
-(function(){
 /* global React, PROJECT, fmt, LKR, Lotus, Ico, ICONS, Nav, Hero, About, Tech */
 const {
   useState,
@@ -8,43 +6,43 @@ const {
   useMemo
 } = window;
 const LANES = 5;
-const FT_PER_LANE = PROJECT.totalFeet / LANES; // 400
-const STORE_KEY = "rideekanda_pledges_v1";
+const M_PER_LANE = PROJECT.totalMeters / LANES; // 122
+const STORE_KEY = "rideekanda_pledges_v2";
 const SEED = [{
   id: "s1",
   name: "The Silva Family",
   message: "For our late mother.",
-  feet: 60,
+  meters: 18,
   donated: true
 }, {
   id: "s2",
   name: "Anonymous",
   message: "",
-  feet: 100,
+  meters: 30,
   donated: true
 }, {
   id: "s3",
   name: "Dhamma Friends, Colombo",
   message: "May all beings be at ease.",
-  feet: 75,
+  meters: 23,
   donated: true
 }, {
   id: "s4",
   name: "Nimal & Kumari",
   message: "",
-  feet: 40,
+  meters: 12,
   donated: false
 }, {
   id: "s5",
   name: "A. Fernando",
   message: "In gratitude.",
-  feet: 25,
+  meters: 8,
   donated: true
 }, {
   id: "s6",
   name: "Meditation Group, Kandy",
   message: "",
-  feet: 50,
+  meters: 15,
   donated: false
 }];
 function loadPledges() {
@@ -61,10 +59,10 @@ function loadPledges() {
 /* ===================== ROAD VISUAL (single bar) ===================== */
 function Road({
   pledges,
-  pavedFeet,
+  pavedMeters,
   newId
 }) {
-  const total = PROJECT.totalFeet;
+  const total = PROJECT.totalMeters;
   // Completed (black) first, then pledged (grey dotted), then blank remainder.
   const donated = pledges.filter(p => p.donated);
   const pledged = pledges.filter(p => !p.donated);
@@ -72,12 +70,12 @@ function Road({
   let cursor = 0;
   const spans = ordered.map(p => {
     const start = cursor;
-    cursor += p.feet;
+    cursor += p.meters;
     return {
       ...p,
       start,
       end: cursor,
-      mid: start + p.feet / 2
+      mid: start + p.meters / 2
     };
   });
   const [active, setActive] = useState(null);
@@ -89,8 +87,8 @@ function Road({
     const rect = el.getBoundingClientRect();
     const x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     setCaret(x * 100);
-    const ft = x * total;
-    const hit = spans.find(s => ft >= s.start && ft < s.end);
+    const meter = x * total;
+    const hit = spans.find(s => meter >= s.start && meter < s.end);
     setActive(hit ? hit.id : null);
   }
   function clear() {
@@ -114,7 +112,7 @@ function Road({
     className: "rseg " + (s.donated ? "rseg--done" : "rseg--pledged") + (active === s.id ? " is-active" : "") + (s.id === newId ? " rseg--new" : ""),
     style: {
       left: s.start / total * 100 + "%",
-      width: s.feet / total * 100 + "%"
+      width: s.meters / total * 100 + "%"
     }
   })), caret != null && /*#__PURE__*/React.createElement("div", {
     className: "rcaret",
@@ -122,7 +120,7 @@ function Road({
       left: caret + "%"
     }
   })), (() => {
-    const TIERS = [72, 40, 104]; // jagged tiers; cycled per side so neighbours never share a row
+    const TIERS = [72, 40, 104];
     let upN = 0,
       downN = 0;
     return spans.map((s, i) => {
@@ -130,7 +128,7 @@ function Road({
       const up = i % 2 === 0;
       const elev = TIERS[(up ? upN++ : downN++) % TIERS.length];
       const midPct = s.mid / total * 100;
-      const rightAnchor = midPct > 68; // flip near right edge so the name stays inside the chart
+      const rightAnchor = midPct > 68;
       return /*#__PURE__*/React.createElement("div", {
         key: "p" + s.id,
         className: "rptr " + (up ? "rptr--up" : "rptr--down") + (isActive ? " is-active" : ""),
@@ -147,14 +145,14 @@ function Road({
       }), /*#__PURE__*/React.createElement("div", {
         className: "rlabel" + (s.donated ? "" : " rlabel--pledged") + (rightAnchor ? " rlabel--ra" : "")
       }, /*#__PURE__*/React.createElement("span", {
-        className: "rlabel__ft"
-      }, s.feet, "ft"), " ", s.name));
+        className: "rlabel__m"
+      }, s.meters, "m"), " ", s.name));
     });
   })())), /*#__PURE__*/React.createElement("div", {
     className: "ruler"
-  }, [0, 400, 800, 1200, 1600, 2000].map(m => /*#__PURE__*/React.createElement("span", {
+  }, [0, 122, 244, 366, 488, 610].map(m => /*#__PURE__*/React.createElement("span", {
     key: m
-  }, m === 0 ? "0 ft" : m === 2000 ? "2,000 ft" : fmt(m)))));
+  }, m === 0 ? "0 m" : m === 610 ? "610 m" : fmt(m)))));
 }
 
 /* ===================== PLEDGE CARD ===================== */
@@ -166,13 +164,13 @@ function PledgeCard({
   onReset
 }) {
   const [name, setName] = useState("");
-  const [feet, setFeet] = useState(10);
+  const [meters, setMeters] = useState(10);
   const [message, setMessage] = useState("");
   const [err, setErr] = useState("");
-  const ft = feet === "" ? 0 : feet;
-  const cost = ft * PROJECT.costPerFoot;
+  const m = meters === "" ? 0 : meters;
+  const cost = m * PROJECT.costPerMeter;
   const quick = [1, 5, 10, 25, 50, 100];
-  const clampFeet = v => Math.max(1, Math.min(remaining, v || 1));
+  const clampMeters = v => Math.max(1, Math.min(remaining, v || 1));
   function submit() {
     if (!name.trim()) {
       setErr("Please add a name for the road marker.");
@@ -185,12 +183,12 @@ function PledgeCard({
     setErr("");
     onPledge({
       name: name.trim(),
-      feet: clampFeet(feet),
+      meters: clampMeters(meters),
       message: message.trim()
     });
     setName("");
     setMessage("");
-    setFeet(10);
+    setMeters(10);
   }
   if (justPledged) {
     const done = justPledged.donated;
@@ -207,18 +205,18 @@ function PledgeCard({
       style: {
         textAlign: "center"
       }
-    }, done ? "Sādhu! Thank you." : "Your feet are reserved."), /*#__PURE__*/React.createElement("p", {
+    }, done ? "Sādhu! Thank you." : "Your meters are reserved."), /*#__PURE__*/React.createElement("p", {
       className: "pledge__hint",
       style: {
         textAlign: "center"
       }
-    }, done ? /*#__PURE__*/React.createElement(React.Fragment, null, "Your gift of ", /*#__PURE__*/React.createElement("b", null, justPledged.feet, " ft"), " is now part of the road. Your name marks it forever.") : /*#__PURE__*/React.createElement(React.Fragment, null, "You\u2019ve pledged ", /*#__PURE__*/React.createElement("b", null, justPledged.feet, " linear feet"), ". Complete your donation to lay the concrete.")), /*#__PURE__*/React.createElement("div", {
+    }, done ? /*#__PURE__*/React.createElement(React.Fragment, null, "Your gift of ", /*#__PURE__*/React.createElement("b", null, justPledged.meters, " m"), " is now part of the road. Your name marks it forever.") : /*#__PURE__*/React.createElement(React.Fragment, null, "You've pledged ", /*#__PURE__*/React.createElement("b", null, justPledged.meters, " linear meters"), ". Complete your donation to lay the concrete.")), /*#__PURE__*/React.createElement("div", {
       className: "pledge__cost"
     }, /*#__PURE__*/React.createElement("span", {
       className: "l"
     }, done ? "Donated" : "Amount to donate"), /*#__PURE__*/React.createElement("span", {
       className: "v"
-    }, /*#__PURE__*/React.createElement(LKR, null, fmt(justPledged.feet * PROJECT.costPerFoot)))), !done && /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement(LKR, null, fmt(justPledged.meters * PROJECT.costPerMeter)))), !done && /*#__PURE__*/React.createElement("button", {
       className: "btn btn--saffron btn--block",
       onClick: () => onDonate(justPledged.id)
     }, /*#__PURE__*/React.createElement(Ico, {
@@ -227,13 +225,13 @@ function PledgeCard({
         width: 18,
         height: 18
       }
-    }), " Donate ", `LKR ${fmt(justPledged.feet * PROJECT.costPerFoot)}`), /*#__PURE__*/React.createElement("button", {
+    }), " Donate ", `LKR ${fmt(justPledged.meters * PROJECT.costPerMeter)}`), /*#__PURE__*/React.createElement("button", {
       className: "btn btn--ghost btn--block",
       style: {
         marginTop: 10
       },
       onClick: onReset
-    }, done ? "Pledge more feet" : "Pledge another stretch"), !done && /*#__PURE__*/React.createElement("p", {
+    }, done ? "Pledge more meters" : "Pledge another stretch"), !done && /*#__PURE__*/React.createElement("p", {
       className: "pledge__note"
     }, "Your stretch is held on the road below. It stays open (unpaved) until your donation is complete."));
   }
@@ -241,7 +239,7 @@ function PledgeCard({
     className: "pledge"
   }, /*#__PURE__*/React.createElement("h3", null, "Pave a stretch of road"), /*#__PURE__*/React.createElement("p", {
     className: "pledge__hint"
-  }, "Choose how many linear feet to pledge. Each foot is ", /*#__PURE__*/React.createElement("b", null, "LKR\xA02,706"), " of finished concrete."), /*#__PURE__*/React.createElement("div", {
+  }, "Choose how many linear meters to pledge. Each meter is ", /*#__PURE__*/React.createElement("b", null, "LKR\xA08,872"), " of finished concrete."), /*#__PURE__*/React.createElement("div", {
     className: "field"
   }, /*#__PURE__*/React.createElement("label", null, "Your name \u2014 as it appears on the road"), /*#__PURE__*/React.createElement("input", {
     className: "input",
@@ -250,34 +248,34 @@ function PledgeCard({
     onChange: e => setName(e.target.value)
   })), /*#__PURE__*/React.createElement("div", {
     className: "field"
-  }, /*#__PURE__*/React.createElement("label", null, "Linear feet to pledge"), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("label", null, "Linear meters to pledge"), /*#__PURE__*/React.createElement("div", {
     className: "feetfield"
   }, /*#__PURE__*/React.createElement("input", {
     className: "feetfield__input",
     type: "text",
     inputMode: "numeric",
     pattern: "[0-9]*",
-    value: feet === "" ? "" : feet,
+    value: meters === "" ? "" : meters,
     placeholder: "0",
-    "aria-label": "Number of linear feet to pledge",
+    "aria-label": "Number of linear meters to pledge",
     onChange: e => {
       const digits = e.target.value.replace(/[^0-9]/g, "");
       if (digits === "") {
-        setFeet("");
+        setMeters("");
         return;
       }
-      setFeet(Math.min(remaining, parseInt(digits, 10)));
+      setMeters(Math.min(remaining, parseInt(digits, 10)));
     },
-    onBlur: () => setFeet(f => f === "" || f < 1 ? 1 : f)
+    onBlur: () => setMeters(f => f === "" || f < 1 ? 1 : f)
   }), /*#__PURE__*/React.createElement("span", {
     className: "feetfield__suffix"
-  }, "linear\xA0feet")), /*#__PURE__*/React.createElement("div", {
+  }, "linear\xA0meters")), /*#__PURE__*/React.createElement("div", {
     className: "quickset"
   }, quick.map(q => /*#__PURE__*/React.createElement("button", {
     key: q,
-    className: feet === q ? "on" : "",
-    onClick: () => setFeet(clampFeet(q))
-  }, q, " ft")))), /*#__PURE__*/React.createElement("div", {
+    className: meters === q ? "on" : "",
+    onClick: () => setMeters(clampMeters(q))
+  }, q, " m")))), /*#__PURE__*/React.createElement("div", {
     className: "field"
   }, /*#__PURE__*/React.createElement("label", null, "A short dedication ", /*#__PURE__*/React.createElement("span", {
     style: {
@@ -296,13 +294,13 @@ function PledgeCard({
     className: "pledge__cost"
   }, /*#__PURE__*/React.createElement("span", {
     className: "l"
-  }, ft, " ft \xD7 LKR 2,706"), /*#__PURE__*/React.createElement("span", {
+  }, m, " m \xD7 LKR 8,872"), /*#__PURE__*/React.createElement("span", {
     className: "v"
   }, /*#__PURE__*/React.createElement(LKR, null, fmt(cost)))), /*#__PURE__*/React.createElement("button", {
     className: "btn btn--primary btn--block",
     onClick: submit,
     disabled: remaining <= 0
-  }, remaining <= 0 ? "Road fully pledged 🙏" : /*#__PURE__*/React.createElement(React.Fragment, null, "Pledge these ", ft, " feet ", /*#__PURE__*/React.createElement(Ico, {
+  }, remaining <= 0 ? "Road fully pledged 🙏" : /*#__PURE__*/React.createElement(React.Fragment, null, "Pledge these ", m, " meters ", /*#__PURE__*/React.createElement(Ico, {
     d: ICONS.arrow,
     style: {
       width: 18,
@@ -310,13 +308,13 @@ function PledgeCard({
     }
   }))), /*#__PURE__*/React.createElement("p", {
     className: "pledge__note"
-  }, remaining > 0 ? `${fmt(remaining)} ft of road still open to pledge.` : "Every foot has found a donor."));
+  }, remaining > 0 ? `${fmt(remaining)} m of road still open to pledge.` : "Every meter has found a donor."));
 }
 
 /* ===================== PAVER SECTION ===================== */
 function Paver({
   pledges,
-  pavedFeet,
+  pavedMeters,
   pct,
   remaining,
   onPledge,
@@ -344,16 +342,16 @@ function Paver({
     className: "h-em"
   }, "concrete"), "."), /*#__PURE__*/React.createElement("p", {
     className: "lede"
-  }, "Each pledge lays a real stretch of the 2,000-foot road. Watch it pave, foot by foot, as the community comes together. The rough gravel that remains is the work still to be done.")), /*#__PURE__*/React.createElement("div", {
+  }, "Each pledge lays a real stretch of the 610-meter road. Watch it pave, meter by meter, as the community comes together. The rough gravel that remains is the work still to be done.")), /*#__PURE__*/React.createElement("div", {
     className: "roadmeta",
     style: {
       marginTop: 44
     }
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     className: "roadmeta__big"
-  }, /*#__PURE__*/React.createElement("b", null, fmt(pavedFeet)), " of 2,000 ft paved"), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("b", null, fmt(pavedMeters)), " of 610 m paved"), /*#__PURE__*/React.createElement("div", {
     className: "roadmeta__sub"
-  }, fmt(remaining), " feet of forest road still open \xB7 ", pct, "% complete")), /*#__PURE__*/React.createElement("div", {
+  }, fmt(remaining), " meters of forest road still open \xB7 ", pct, "% complete")), /*#__PURE__*/React.createElement("div", {
     className: "roadmeta__legend"
   }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
     className: "swatch swatch--done"
@@ -365,7 +363,7 @@ function Paver({
     className: "paver__layout"
   }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement(Road, {
     pledges: pledges,
-    pavedFeet: pavedFeet,
+    pavedMeters: pavedMeters,
     newId: newId
   }), /*#__PURE__*/React.createElement(Donors, {
     pledges: pledges
@@ -393,19 +391,19 @@ function Donors({
     className: "donorcard",
     key: p.id
   }, /*#__PURE__*/React.createElement("div", {
-    className: "donorcard__ft"
-  }, p.feet, /*#__PURE__*/React.createElement("small", null, "feet")), /*#__PURE__*/React.createElement("div", {
+    className: "donorcard__m"
+  }, p.meters, /*#__PURE__*/React.createElement("small", null, "m")), /*#__PURE__*/React.createElement("div", {
     className: "donorcard__nm"
   }, p.name, p.message && /*#__PURE__*/React.createElement("div", {
     className: "msg"
-  }, "\u201C", p.message, "\u201D")), /*#__PURE__*/React.createElement("span", {
+  }, "\"", p.message, "\"")), /*#__PURE__*/React.createElement("span", {
     className: "donorcard__badge " + (p.donated ? "badge--done" : "badge--pledged")
   }, p.donated ? "Donated" : "Pledged")))));
 }
 
 /* ===================== BUDGET ===================== */
 function Budget({
-  pavedFeet,
+  pavedMeters,
   pledgedLKR,
   donatedLKR
 }) {
@@ -458,7 +456,7 @@ function Budget({
     }
   }), /*#__PURE__*/React.createElement("div", {
     className: "budrow__k"
-  }, "Total project budget", /*#__PURE__*/React.createElement("small", null, "2,000 ft \xB7 full 1:3:5 concrete scope"))), /*#__PURE__*/React.createElement("div", {
+  }, "Total project budget", /*#__PURE__*/React.createElement("small", null, "610 m \xB7 full 1:3:5 concrete scope"))), /*#__PURE__*/React.createElement("div", {
     className: "budrow__v"
   }, /*#__PURE__*/React.createElement(LKR, null, fmt(total)))), /*#__PURE__*/React.createElement("div", {
     className: "budrow"
@@ -484,7 +482,7 @@ function Budget({
     }
   }), /*#__PURE__*/React.createElement("div", {
     className: "budrow__k"
-  }, "Pledged, awaiting donation", /*#__PURE__*/React.createElement("small", null, "reserved feet not yet paid"))), /*#__PURE__*/React.createElement("div", {
+  }, "Pledged, awaiting donation", /*#__PURE__*/React.createElement("small", null, "reserved meters not yet paid"))), /*#__PURE__*/React.createElement("div", {
     className: "budrow__v"
   }, /*#__PURE__*/React.createElement(LKR, null, fmt(pledgedLKR - donatedLKR)))), /*#__PURE__*/React.createElement("div", {
     className: "budrow"
@@ -498,7 +496,7 @@ function Budget({
     }
   }), /*#__PURE__*/React.createElement("div", {
     className: "budrow__k"
-  }, "Still to be raised", /*#__PURE__*/React.createElement("small", null, fmt(PROJECT.totalFeet - pavedFeet), " ft of road remaining"))), /*#__PURE__*/React.createElement("div", {
+  }, "Still to be raised", /*#__PURE__*/React.createElement("small", null, fmt(PROJECT.totalMeters - pavedMeters), " m of road remaining"))), /*#__PURE__*/React.createElement("div", {
     className: "budrow__v"
   }, /*#__PURE__*/React.createElement(LKR, null, fmt(remaining)))))));
 }
@@ -513,18 +511,18 @@ function CTA() {
     className: "cta__lotus"
   }, /*#__PURE__*/React.createElement(Lotus, null)), /*#__PURE__*/React.createElement("p", {
     className: "kicker kicker--center"
-  }, "An Act of Generosity"), /*#__PURE__*/React.createElement("h2", null, "Lay one foot of the path, ", /*#__PURE__*/React.createElement("span", {
+  }, "An Act of Generosity"), /*#__PURE__*/React.createElement("h2", null, "Lay one meter of the path, ", /*#__PURE__*/React.createElement("span", {
     style: {
       fontStyle: "italic"
     }
   }, "and walk it forever.")), /*#__PURE__*/React.createElement("p", {
     className: "lede"
-  }, "Whether you pave a single foot or a hundred, every contribution carries practitioners quietly into the forest at Rideekanda. May your generosity bear fruit."), /*#__PURE__*/React.createElement("div", {
+  }, "Whether you pave a single meter or a hundred, every contribution carries practitioners quietly into the forest at Rideekanda. May your generosity bear fruit."), /*#__PURE__*/React.createElement("div", {
     className: "cta__cta"
   }, /*#__PURE__*/React.createElement("a", {
     className: "btn btn--saffron",
     href: "#road"
-  }, "Pledge a linear foot ", /*#__PURE__*/React.createElement(Ico, {
+  }, "Pledge a linear meter ", /*#__PURE__*/React.createElement(Ico, {
     d: ICONS.arrow,
     style: {
       width: 18,
@@ -565,7 +563,7 @@ function Footer() {
       letterSpacing: ".18em",
       textTransform: "uppercase"
     }
-  }, "Road Construction Project"))), /*#__PURE__*/React.createElement("small", null, "A community Dh\u0101na offering \xB7 2,000 ft concrete road \xB7 LKR 2,706 per linear foot")));
+  }, "Road Construction Project"))), /*#__PURE__*/React.createElement("small", null, "A community Dh\u0101na offering \xB7 610 m concrete road \xB7 LKR 8,872 per linear meter")));
 }
 
 /* ===================== TOAST ===================== */
@@ -589,25 +587,25 @@ const ROLL_MS = 1300;
 function VRoad({
   pledges
 }) {
-  const total = PROJECT.totalFeet;
+  const total = PROJECT.totalMeters;
   const donated = pledges.filter(p => p.donated);
   const pledged = pledges.filter(p => !p.donated);
   const ordered = [...donated, ...pledged];
   let cursor = 0;
   const spans = ordered.map(p => {
     const start = cursor;
-    cursor += p.feet;
+    cursor += p.meters;
     return {
       ...p,
       start,
       end: cursor,
-      mid: start + p.feet / 2
+      mid: start + p.meters / 2
     };
   });
-  const pavedFeet = cursor;
-  const donatedFeet = donated.reduce((a, p) => a + p.feet, 0);
-  const pledgedFeet = pledged.reduce((a, p) => a + p.feet, 0);
-  const blankFeet = total - pavedFeet;
+  const pavedMeters = cursor;
+  const donatedMeters = donated.reduce((a, p) => a + p.meters, 0);
+  const pledgedMeters = pledged.reduce((a, p) => a + p.meters, 0);
+  const blankMeters = total - pavedMeters;
   const [active, setActive] = useState(null);
   const [caret, setCaret] = useState(null);
   const [rolling, setRolling] = useState(true);
@@ -623,8 +621,8 @@ function VRoad({
     const rect = road.getBoundingClientRect();
     const fracFromBottom = Math.max(0, Math.min(1, 1 - (e.clientY - rect.top) / rect.height));
     setCaret(fracFromBottom * 100);
-    const ft = fracFromBottom * total;
-    const hit = spans.find(s => ft >= s.start && ft < s.end);
+    const meter = fracFromBottom * total;
+    const hit = spans.find(s => meter >= s.start && meter < s.end);
     setActive(hit ? hit.id : null);
   }
   function clear() {
@@ -641,20 +639,20 @@ function VRoad({
     className: "vlegend"
   }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
     className: "vleg--done"
-  }), " Completed ", /*#__PURE__*/React.createElement("b", null, fmt(donatedFeet), "\u00a0", "ft")), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+  }), " Completed ", /*#__PURE__*/React.createElement("b", null, fmt(donatedMeters), "\u00a0", "m")), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
     className: "vleg--pledged"
-  }), " Pledged ", /*#__PURE__*/React.createElement("b", null, fmt(pledgedFeet), "\u00a0", "ft")), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
+  }), " Pledged ", /*#__PURE__*/React.createElement("b", null, fmt(pledgedMeters), "\u00a0", "m")), /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("i", {
     className: "vleg--open"
-  }), " To be paved ", /*#__PURE__*/React.createElement("b", null, fmt(blankFeet), "\u00a0", "ft"))), /*#__PURE__*/React.createElement("div", {
+  }), " To be paved ", /*#__PURE__*/React.createElement("b", null, fmt(blankMeters), "\u00a0", "m"))), /*#__PURE__*/React.createElement("div", {
     className: "vroad" + (rolling ? " vroad--rolling" : ""),
     style: {
       "--roll-ms": ROLL_MS + "ms"
     }
   }, /*#__PURE__*/React.createElement("span", {
     className: "vcap vcap--bot"
-  }, "0 ft"), /*#__PURE__*/React.createElement("span", {
+  }, "0 m"), /*#__PURE__*/React.createElement("span", {
     className: "vcap vcap--top"
-  }, "2,000 ft"), /*#__PURE__*/React.createElement("div", {
+  }, "610 m"), /*#__PURE__*/React.createElement("div", {
     className: "vroad-track"
   }, /*#__PURE__*/React.createElement("div", {
     className: "vroad-surface"
@@ -663,7 +661,7 @@ function VRoad({
     className: "vseg " + (s.donated ? "vseg--done" : "vseg--pledged") + (active === s.id ? " is-active" : ""),
     style: {
       bottom: s.start / total * 100 + "%",
-      height: s.feet / total * 100 + "%"
+      height: s.meters / total * 100 + "%"
     }
   })))), rolling && /*#__PURE__*/React.createElement("div", {
     className: "vroad-roll"
@@ -691,8 +689,8 @@ function VRoad({
       onMouseEnter: () => setActive(s.id),
       onMouseLeave: () => setActive(null)
     }, /*#__PURE__*/React.createElement("span", null, /*#__PURE__*/React.createElement("span", {
-      className: "vlabel__ft"
-    }, s.feet, "ft"), " ", s.name), /*#__PURE__*/React.createElement("span", {
+      className: "vlabel__m"
+    }, s.meters, "m"), " ", s.name), /*#__PURE__*/React.createElement("span", {
       className: "vlabel__dot"
     }), /*#__PURE__*/React.createElement("span", {
       className: "vlabel__tick",
@@ -730,8 +728,8 @@ function ProgressModal({
   onClose,
   pledges,
   pct,
-  pavedFeet,
-  donatedFeet
+  pavedMeters,
+  donatedMeters
 }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
@@ -750,7 +748,7 @@ function ProgressModal({
     };
   }, [open, onClose]);
   if (!open) return null;
-  const pledgedOnly = pavedFeet - donatedFeet;
+  const pledgedOnly = pavedMeters - donatedMeters;
   return /*#__PURE__*/React.createElement("div", {
     className: "pmodal" + (mounted ? " is-open" : ""),
     onMouseDown: e => {
@@ -774,7 +772,7 @@ function ProgressModal({
     className: "kicker kicker--center"
   }, "The Road So Far"), /*#__PURE__*/React.createElement("h3", null, "Watch the road ", /*#__PURE__*/React.createElement("em", null, "roll out")), /*#__PURE__*/React.createElement("div", {
     className: "pmodal__big"
-  }, /*#__PURE__*/React.createElement("b", null, fmt(pavedFeet)), " of 2,000 ft underway \xB7 ", pct, "% complete")), /*#__PURE__*/React.createElement(VRoad, {
+  }, /*#__PURE__*/React.createElement("b", null, fmt(pavedMeters)), " of 610 m underway \xB7 ", pct, "% complete")), /*#__PURE__*/React.createElement(VRoad, {
     pledges: pledges
   })));
 }
@@ -806,29 +804,29 @@ function App() {
       show: false
     })), 2800);
   }
-  const pavedFeet = useMemo(() => pledges.reduce((s, p) => s + p.feet, 0), [pledges]);
-  const donatedFeet = useMemo(() => pledges.filter(p => p.donated).reduce((s, p) => s + p.feet, 0), [pledges]);
-  const remaining = Math.max(0, PROJECT.totalFeet - pavedFeet);
-  const pct = Math.round(pavedFeet / PROJECT.totalFeet * 100);
-  const pledgedLKR = pavedFeet * PROJECT.costPerFoot;
-  const donatedLKR = donatedFeet * PROJECT.costPerFoot;
+  const pavedMeters = useMemo(() => pledges.reduce((s, p) => s + p.meters, 0), [pledges]);
+  const donatedMeters = useMemo(() => pledges.filter(p => p.donated).reduce((s, p) => s + p.meters, 0), [pledges]);
+  const remaining = Math.max(0, PROJECT.totalMeters - pavedMeters);
+  const pct = Math.round(pavedMeters / PROJECT.totalMeters * 100);
+  const pledgedLKR = pavedMeters * PROJECT.costPerMeter;
+  const donatedLKR = donatedMeters * PROJECT.costPerMeter;
   function handlePledge({
     name,
-    feet,
+    meters,
     message
   }) {
     const id = "p" + Date.now();
     const p = {
       id,
       name,
-      feet,
+      meters,
       message,
       donated: false
     };
     setPledges(list => [...list, p]);
     setJustPledged(p);
     setNewId(id);
-    flash(`${feet} ft reserved on the road — complete your donation below.`);
+    flash(`${meters} m reserved on the road — complete your donation below.`);
     setTimeout(() => {
       const el = document.getElementById("road");
       if (el) window.scrollTo({
@@ -850,12 +848,12 @@ function App() {
   }
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Nav, null), /*#__PURE__*/React.createElement(Hero, {
     stats: {
-      pavedFeet: fmt(pavedFeet),
+      pavedMeters: fmt(pavedMeters),
       pct
     }
   }), /*#__PURE__*/React.createElement(About, null), /*#__PURE__*/React.createElement(Tech, null), /*#__PURE__*/React.createElement(Paver, {
     pledges: pledges,
-    pavedFeet: pavedFeet,
+    pavedMeters: pavedMeters,
     pct: pct,
     remaining: remaining,
     onPledge: handlePledge,
@@ -864,7 +862,7 @@ function App() {
     setJustPledged: setJustPledged,
     newId: newId
   }), /*#__PURE__*/React.createElement(Budget, {
-    pavedFeet: pavedFeet,
+    pavedMeters: pavedMeters,
     pledgedLKR: pledgedLKR,
     donatedLKR: donatedLKR
   }), /*#__PURE__*/React.createElement(CTA, null), /*#__PURE__*/React.createElement(Footer, null), /*#__PURE__*/React.createElement(Toast, {
@@ -878,9 +876,8 @@ function App() {
     onClose: () => setProgressOpen(false),
     pledges: pledges,
     pct: pct,
-    pavedFeet: pavedFeet,
-    donatedFeet: donatedFeet
+    pavedMeters: pavedMeters,
+    donatedMeters: donatedMeters
   }));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
-})();

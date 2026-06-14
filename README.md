@@ -1,7 +1,7 @@
 # Rideekanda Forest Monastery — Road Construction Project
 
-A donation site for the 2,000 ft concrete road to Rideekanda Forest Monastery.
-Supporters pledge the road by the linear foot (LKR 2,706/ft); a floating button
+A donation site for the 610 m concrete road to Rideekanda Forest Monastery.
+Supporters pledge the road by the linear meter (LKR 8,872/m); a floating button
 opens an animated vertical "carpet" that rolls out the road's progress.
 
 ## Files
