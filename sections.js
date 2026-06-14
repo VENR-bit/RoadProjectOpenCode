@@ -1,3 +1,4 @@
+(function(){
 /* global React */
 const {
   useState,
@@ -427,3 +428,4 @@ Object.assign(window, {
   About,
   Tech
 });
+})();
